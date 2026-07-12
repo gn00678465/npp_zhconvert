@@ -1,0 +1,71 @@
+/*
+ Copyright 2022 Don HO <don.h@free.fr>
+
+ This file is part of Notepad++ demo plugin.
+
+ Notepad++ demo plugin is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ GUP is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Lesser General Public License for more details.
+
+ You should have received a copy of the GNU Lesser General Public License
+ along with GUP.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#include <windows.h>
+#include "SettingsDlgResource.h"
+
+#pragma code_page(65001)
+
+#define VERSION_VALUE "1.0\0"
+#define VERSION_DIGITALVALUE 1, 0, 0, 0
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION	VERSION_DIGITALVALUE
+PRODUCTVERSION	VERSION_DIGITALVALUE
+FILEFLAGSMASK	0x3fL
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+	BLOCK	"VarFileInfo"
+	BEGIN
+		VALUE	"Translation",	0x409,	1200
+	END
+	BLOCK	"StringFileInfo"
+	BEGIN
+		BLOCK "040904b0"
+		BEGIN
+			VALUE	"CompanyName",	"Don HO don.h@free.fr\0"
+			VALUE	"FileDescription",	"ZhConvert - Traditional/Simplified Chinese converter for Notepad++\0"
+			VALUE	"FileVersion",	VERSION_VALUE
+			VALUE	"InternalName",	"ZhConvert.dll\0"
+			VALUE	"LegalCopyright",	"Copyright 2024 by Don HO\0"
+			VALUE	"OriginalFilename",	"ZhConvert.dll\0"
+			VALUE	"ProductName",	"ZhConvert\0"
+			VALUE	"ProductVersion",	VERSION_VALUE
+		END
+	END
+END
+
+IDD_ZHCONVERT_SETTINGS DIALOGEX 0, 0, 220, 110
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "ZhConvert 設定"
+FONT 9, "Segoe UI"
+BEGIN
+	CONTROL		"清理文本",IDC_CHK_CLEANUP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,10,200,10
+	CONTROL		"確保檔尾換行",IDC_CHK_EOFNL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,25,200,10
+	CONTROL		"移除行尾空白",IDC_CHK_TRIMWS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,40,200,10
+	LTEXT		"逾時 (毫秒):",-1,10,58,70,10
+	EDITTEXT	IDC_EDIT_TIMEOUT,90,56,110,12,ES_NUMBER | ES_AUTOHSCROLL
+	LTEXT		"重試次數:",-1,10,74,70,10
+	EDITTEXT	IDC_EDIT_RETRIES,90,72,110,12,ES_NUMBER | ES_AUTOHSCROLL
+	DEFPUSHBUTTON	"確定",IDOK,55,90,60,14
+	PUSHBUTTON	"取消",IDCANCEL,120,90,60,14
+END
