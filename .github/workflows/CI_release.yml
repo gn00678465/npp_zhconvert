@@ -39,7 +39,7 @@ jobs:
       run: Compress-Archive -Path "${{ matrix.outdir }}\ZhConvert.dll", "license.txt", "README.md" -DestinationPath "ZhConvert_${{ github.ref_name }}_${{ matrix.platform }}.zip"
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: zhconvert-${{ matrix.platform }}
         path: ZhConvert_${{ github.ref_name }}_${{ matrix.platform }}.zip
